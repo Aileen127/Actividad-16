@@ -1,16 +1,15 @@
-
+from shutil import make_archive
 class Libro:
     def __init__(self, titulo, autor, year):
         self.titulo = titulo
         self.autor = autor
         self.year = year
 
-    def mostrar_lista(self):
-        print(f"Titulo: {self.titulo} - Autor: {self.autor} - Año de publicación: {self.year}")
 
+    def mostrar_lista(self):
+        print(f"Titulo: {self.titulo} - Autor: {self.autor} - Año de publicación: {self.year}", end="")
 
 libros = []
-
 # Funcion agregar
 
 def agregar_libro():
@@ -34,11 +33,62 @@ def eliminar():
     for libro in libros:
         if libro.titulo == buscar_libro:
             libros.remove(libro)
-            print("El estudiante ha sido removido correctamente.")
+            print("El libro ha sido removido correctamente.")
             encontrado = True
             break
-        if not encontrado:
-            print("El libro no se encuentra dentro de la biblioteca.")
+    if not encontrado:
+        print("El libro no se encuentra dentro de la biblioteca.")
+
+def mostrar():
+    if not libros:
+        print("La biblioteca se encuentra vacía.")
+    else:
+        print("\n Lista de libros")
+        enumerador = 1
+        for libro in libros:
+            print(f"{enumerador}. ", end="")
+            libro.mostrar_lista()
+            enumerador += 1
+            print()
+
+
+# Menu
+while True:
+    print("\n Bienvenido a la biblioteca virtual")
+    print("1. Agregar libro a la biblioteca")
+    print("2. Mostrar lista de libros")
+    print("3. Eliminar libro de la biblioteca")
+    print("4. Salir")
+
+    try:
+        opcion = int(input("Ingresa una opción (1 - 4): "))
+
+        match opcion:
+            case 1:
+                agregar_libro()
+            case 2:
+                mostrar()
+            case 3:
+                eliminar()
+            case 4:
+                print("Ha salido del programa")
+                break
+            case _:
+                print("Opción inválida, intente de nuevo")
+
+    except ValueError:
+        print("Ha ingresado un dato inválido")
+
+    except Exception as e:
+        print("Error detectado", e)
+
+
+
+
+
+
+
+
 
 
 
